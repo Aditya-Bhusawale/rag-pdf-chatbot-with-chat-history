@@ -1,14 +1,15 @@
 ### Conversational RAG with History – Short Steps
 
-Load PDF → PyPDFLoader
-Split Text → RecursiveCharacterTextSplitter
-Create Embeddings → HuggingFaceEmbeddings
-Store Vectors → Chroma
-Create Retriever → db.as_retriever()
-Create History-Aware Retriever → create_history_aware_retriever()
-Create QA Prompt → ChatPromptTemplate
-Create Document Chain → create_stuff_documents_chain()
-Create Retrieval Chain → create_retrieval_chain()
-Store Chat History → ChatMessageHistory
-Add Memory → RunnableWithMessageHistory
-Invoke Chain with Session ID → .invoke(..., config={"configurable":{"session_id":...}})
+1. Load PDF → PyPDFLoader
+2. Split Documents → RecursiveCharacterTextSplitter
+3. Generate Embeddings → HuggingFaceEmbeddings
+4. Store Vectors → Chroma Vector Database
+5. Create Retriever → db.as_retriever()
+6. Build History-Aware Retriever → create_history_aware_retriever()
+7. Define QA Prompt → ChatPromptTemplate
+8. Create Document Chain → create_stuff_documents_chain()
+9. Create Retrieval Chain → create_retrieval_chain()
+10. Manage Chat History → ChatMessageHistory
+11. Add Conversational Memory → RunnableWithMessageHistory
+12. Invoke Chain with Session ID → invoke(..., config={"configurable":{"session_id":...}})
+13. Generate Context-Aware Answers → ChatGroq (Llama 3.3 70B)
